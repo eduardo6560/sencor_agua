@@ -6,6 +6,22 @@ const $ = id => document.getElementById(id);
 const hist = { turb: [], tds: [], ph: [] };
 const MAXPTS = 40;
 let ultimoAlerta = 0;
+let ultimaMsg = 0;
+const inicioPainel = Date.now();
+
+setInterval(() => {
+  const el = $("ult");
+  const seg = Math.floor((Date.now() - (ultimaMsg || inicioPainel)) / 1000);
+  const velho = seg > 30;
+  el.classList.toggle("warn", velho);
+  el.textContent = ultimaMsg
+    ? (velho
+      ? "⚠ Sem dados há " + seg + " s – o dispositivo pode estar offline"
+      : "Última atualização: há " + seg + " s")
+    : (velho
+      ? "⚠ Nenhum dado recebido há " + seg + " s – o dispositivo pode estar offline"
+      : "Aguardando dados do sensor…");
+}, 1000);
 
 function drawSpark(canvas, arr, color) {
   const dpr = window.devicePixelRatio || 1;
@@ -19,7 +35,7 @@ function drawSpark(canvas, arr, color) {
   const span = (max - min) || 1;
   g.strokeStyle = color; g.lineWidth = 2; g.beginPath();
   arr.forEach((v, i) => {
-    const x = (i / (MAXPTS - 1)) * w;
+    const x = (i / (arr.length - 1)) * w;
     const y = h - 4 - ((v - min) / span) * (h - 8);
     i ? g.lineTo(x, y) : g.moveTo(x, y);
   });
@@ -29,10 +45,13 @@ function drawSpark(canvas, arr, color) {
 function push(arr, v) { arr.push(v); if (arr.length > MAXPTS) arr.shift(); }
 
 function atualizaValores(d) {
+  ultimaMsg = Date.now();
   $("vTurb").textContent = d.turbidez_ntu + " NTU";
   $("vTds").textContent  = d.tds_ppm + " ppm";
   $("vPh").textContent   = Number(d.ph).toFixed(1);
-  $("vTemp").textContent = Number(d.temp_c).toFixed(1) + " °C";
+  $("vTemp").textContent = d.temp_c === null || d.temp_c === undefined || !Number.isFinite(Number(d.temp_c))
+    ? "sensor off"
+    : Number(d.temp_c).toFixed(1) + " °C";
   $("vTurb").classList.toggle("bad", d.turbidez_ntu > 100);
   $("vTds").classList.toggle("bad", d.tds_ppm > 500);
   $("vPh").classList.toggle("bad", d.ph < 6 || d.ph > 9);
