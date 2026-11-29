@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinela Hídrica – Painel de Monitoramento</title>
+<link rel="stylesheet" href="painel-sentinela.css">
+</head>
+<body>
+<header>
+  <h1>Sentinela Hídrica <small>Ponto de monitoramento: Curitiba – PR (simulado)</small></h1>
+  <span id="conn">desconectado</span>
+</header>
+
+<main>
+  <div id="banner">Aguardando dados do sensor…</div>
+
+  <section class="cards">
+    <div class="card"><div class="label">Turbidez</div><div class="value" id="vTurb">–</div><div class="limit">limite: 100 NTU</div><canvas id="cTurb"></canvas></div>
+    <div class="card"><div class="label">Sólidos dissolvidos (TDS)</div><div class="value" id="vTds">–</div><div class="limit">limite: 500 ppm</div><canvas id="cTds"></canvas></div>
+    <div class="card"><div class="label">pH</div><div class="value" id="vPh">–</div><div class="limit">faixa: 6,0 a 9,0</div><canvas id="cPh"></canvas></div>
+    <div class="card"><div class="label">Temperatura</div><div class="value" id="vTemp">–</div><div class="limit">°C</div></div>
+  </section>
+
+  <h2>Histórico de alertas</h2>
+  <div id="log"><div class="empty">Nenhum alerta recebido ainda.</div></div>
+</main>
+
+<footer>Dados recebidos em tempo real via MQTT · tópico <span id="tp"></span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="painel-sentinela.js"></script>
+</body>
+</html>
