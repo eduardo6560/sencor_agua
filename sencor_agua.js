@@ -81,7 +81,7 @@ function mostraBanner(alerta, motivo) {
   const b = $("banner");
   b.classList.toggle("bad", alerta);
   b.innerHTML = "";
-  b.append(alerta ? "⚠ ALERTA: possível despejo irregular" : "✔ Qualidade da água dentro do esperado");
+  b.append(alerta ? "⚠ ALERTA: alteração nos parâmetros detectada" : "✔ Leituras dentro dos limites configurados");
   const s = document.createElement("small");
   s.textContent = alerta ? "Motivo: " + motivo : "Monitoramento em tempo real ativo";
   b.append(s);
@@ -107,7 +107,7 @@ client.on("message", (topic, payload) => {
     // sem alerta recente: o banner segue os valores recebidos
     if (Date.now() - ultimoAlerta > 15000) {
       const fora = d.turbidez_ntu > 100 || d.tds_ppm > 500 || d.ph < 6 || d.ph > 9;
-      mostraBanner(fora, "valores acima do limite (referência CONAMA 357/2005)");
+      mostraBanner(fora, "valores acima dos limites definidos neste protótipo");
     }
   }
 });
