@@ -1,10 +1,12 @@
-projeto simulado, esse progeto é só para dar uma ideia de como seria o de verdade, ele simula o progeto fisico e o alarme que aconteceria, ele tem um link para o site onde acontece a verificação e uma segundo link para o progeto simulado no wokwi.
+# Sencor Água
+
+Protótipo acadêmico simulado para demonstrar como poderia funcionar um sistema físico de monitoramento da água. A simulação apresenta as leituras dos sensores e os alertas locais e no painel web.
 
 Projeto da disciplina de Ciência do Ambiente.
 
 ## Demonstração
 
-- **Painel web:** [sencor_agua no GitHub Pages](https://eduardo6560.github.io/sencor_agua/)
+- **Painel web:** [Sencor Água no GitHub Pages](https://eduardo6560.github.io/sencor_agua/)
 - **Simulação do dispositivo:** [Abrir projeto no Wokwi](https://wokwi.com/projects/482050945126355969)
 
 Para testar:
@@ -12,10 +14,10 @@ Para testar:
 1. Abra o painel e a simulação em abas separadas.
 2. No Wokwi, inicie a simulação pelo botão **Play**.
 3. Deixe os valores estáveis por aproximadamente 30 segundos para formar a linha de base.
-4. mude como desejar os Potenciômetro, eles se conportan dessa forma: 1-potenciometro: Turbidez, 2-potenciometro: TDS, 3-potenciometro: PH.
-5. Quando um alerta for enviado, o painel deverá mostrar a condição detectada; o ESP32 simulado também aciona o LED, o buzzer e o OLED.
+4. Ajuste os potenciômetros: o primeiro representa a turbidez, o segundo, o TDS, e o terceiro, o pH. Para provocar uma alteração, aumente rapidamente um dos valores.
+5. Quando os limites forem ultrapassados ou ocorrer uma variação brusca, o painel sinaliza a alteração detectada; o ESP32 simulado também aciona o LED, o buzzer e o OLED.
 
-   **o progeto e o painel web podem ter problemas para se comunicar, por isso, haverá um vídeo demonstrativo ao final desta seção.**
+O vídeo de demonstração está no final deste README. Como o projeto usa um broker MQTT público, a comunicação pode ficar indisponível temporariamente.
 
 O painel e o ESP32 usam a base `sentinela-hidrica/sencor_agua`. Se a simulação estiver publicando em outro tópico, o painel não receberá os dados.
 
@@ -41,23 +43,24 @@ Na simulação, os potenciômetros representam as entradas de turbidez, TDS e pH
 
 O ESP32 gera um alerta quando ocorre pelo menos uma destas condições:
 
-1. **Limites configurados:** turbidez acima de 100 NTU, TDS acima de 500 ppm ou pH abaixo de 6,0 ou acima de 9,0. (valores demonstrativos para simulação)
+1. **Limites configurados:** turbidez acima de 100 NTU, TDS acima de 500 ppm ou pH abaixo de 6,0 ou acima de 9,0. Esses valores são demonstrativos e não representam uma avaliação oficial da qualidade da água.
 2. **Variação brusca:** depois de formar uma linha de base com 10 leituras consideradas normais, o ESP32 compara novas leituras com a média e o desvio padrão dessa linha de base. Uma diferença superior a três desvios padrão é sinalizada como anomalia.
 
 A base e os limites são simplificados e precisam ser avaliados antes de qualquer uso em campo.
+O alerta indica uma alteração nos parâmetros monitorados; não confirma um despejo nem identifica a presença ou a origem de um poluente.
 
 ### Comunicação e painel
 
 O dispositivo publica dados e alertas via MQTT:
 
-nos tópicos MQTT:
+nos seguintes tópicos MQTT:
 
 - `sentinela-hidrica/sencor_agua/dados`
 - `sentinela-hidrica/sencor_agua/alerta`
 
 O painel exibe as leituras, gráficos recentes, o histórico de alertas e o tempo desde a última atualização. Se ficar mais de 30 segundos sem receber dados, avisa que o dispositivo pode estar offline.
 
-Se o DS18B20(sensor de temperatura) não for detectado, o ESP32 ignora a leitura de temperatura para a detecção, exibe `--` no OLED e envia `null` no campo `temp_c`. O painel mostra `sensor off`.
+Se o DS18B20 (sensor de temperatura) não for detectado, o ESP32 ignora a leitura de temperatura para a detecção, exibe `--` no OLED e envia `null` no campo `temp_c`. O painel mostra `sensor off`.
 
 ## Limitações
 
@@ -82,12 +85,12 @@ Se o DS18B20(sensor de temperatura) não for detectado, o ESP32 ignora a leitura
 
 | Arquivo | Descrição |
 |---|---|
-| `wifi-scan.ino` | Firmware do ESP32 usado na simulação Wokwi (não está no github) |
 | `index.html` | Página do painel publicada no GitHub Pages |
 | `sencor_agua.css` | Estilos do painel |
 | `sencor_agua.js` | Lógica do painel e conexão MQTT |
+| [Projeto no Wokwi](https://wokwi.com/projects/482050945126355969) | Firmware e circuito da simulação |
 
-## video:
+## Vídeo
 
 [![Assistir à demonstração](https://img.youtube.com/vi/napmO3mtCPA/hqdefault.jpg)](https://www.youtube.com/watch?v=napmO3mtCPA)
 
