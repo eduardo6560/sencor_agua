@@ -89,7 +89,7 @@ Se o DS18B20(sensor de temperatura) não for detectado, o ESP32 ignora a leitura
 
 ## video:
 
-[![video demonstrativo: ](https://youtu.be/napmO3mtCPA)
+[![video demonstrativo: ]([https://youtu.be/napmO3mtCPA](https://www.youtube.com/watch?v=napmO3mtCPA))
 
 ## Autor
 
