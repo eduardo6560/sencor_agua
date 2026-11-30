@@ -4,7 +4,7 @@ Projeto da disciplina de Ciência do Ambiente.
 
 ## Demonstração
 
-- **Painel web:** [Sentinela Hídrica no GitHub Pages](https://eduardo6560.github.io/sencor_agua/)
+- **Painel web:** [sencor_agua no GitHub Pages](https://eduardo6560.github.io/sencor_agua/)
 - **Simulação do dispositivo:** [Abrir projeto no Wokwi](https://wokwi.com/projects/482050945126355969)
 
 Para testar:
