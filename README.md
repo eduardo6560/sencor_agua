@@ -1,4 +1,4 @@
-progeto simulado, esse progeto é só para dá uma ideia de como seria o de verdade, ele simula o progeto fisico e o alarme que aconteceria, ele tem um link para o site onde acontetece a verificação e uma segundo para o progeto simulado no wokwi.
+projeto simulado, esse progeto é só para dar uma ideia de como seria o de verdade, ele simula o progeto fisico e o alarme que aconteceria, ele tem um link para o site onde acontece a verificação e uma segundo link para o progeto simulado no wokwi.
 
 Projeto da disciplina de Ciência do Ambiente.
 
@@ -12,7 +12,7 @@ Para testar:
 1. Abra o painel e a simulação em abas separadas.
 2. No Wokwi, inicie a simulação pelo botão **Play**.
 3. Deixe os valores estáveis por aproximadamente 30 segundos para formar a linha de base.
-4. mude como desejar os Potenciômetro, eles se conportan dessa forma: 1_potenciometro: Turbidez, 2_potenciome: TDS, 3_potenci: PH.
+4. mude como desejar os Potenciômetro, eles se conportan dessa forma: 1-potenciometro: Turbidez, 2-potenciometro: TDS, 3-potenciometro: PH.
 5. Quando um alerta for enviado, o painel deverá mostrar a condição detectada; o ESP32 simulado também aciona o LED, o buzzer e o OLED.
 
    **o progeto e o painel web podem ter problemas para se comunicar, por isso, haverá um vídeo demonstrativo ao final desta seção.**
@@ -41,7 +41,7 @@ Na simulação, os potenciômetros representam as entradas de turbidez, TDS e pH
 
 O ESP32 gera um alerta quando ocorre pelo menos uma destas condições:
 
-1. **Limites configurados:** turbidez acima de 100 NTU, TDS acima de 500 ppm ou pH abaixo de 6,0 ou acima de 9,0. (valores não consultados)
+1. **Limites configurados:** turbidez acima de 100 NTU, TDS acima de 500 ppm ou pH abaixo de 6,0 ou acima de 9,0. (valores demonstrativos para simulação)
 2. **Variação brusca:** depois de formar uma linha de base com 10 leituras consideradas normais, o ESP32 compara novas leituras com a média e o desvio padrão dessa linha de base. Uma diferença superior a três desvios padrão é sinalizada como anomalia.
 
 A base e os limites são simplificados e precisam ser avaliados antes de qualquer uso em campo.
@@ -50,7 +50,7 @@ A base e os limites são simplificados e precisam ser avaliados antes de qualque
 
 O dispositivo publica dados e alertas via MQTT:
 
-isso acontece nas linhas:
+nos tópicos MQTT:
 
 - `sentinela-hidrica/sencor_agua/dados`
 - `sentinela-hidrica/sencor_agua/alerta`
@@ -82,10 +82,10 @@ Se o DS18B20(sensor de temperatura) não for detectado, o ESP32 ignora a leitura
 
 | Arquivo | Descrição |
 |---|---|
-| `sketch.ino` | Firmware do ESP32 usado na simulação Wokwi |
+| `wifi-scan.ino` | Firmware do ESP32 usado na simulação Wokwi (não está no github) |
 | `index.html` | Página do painel publicada no GitHub Pages |
-| `painel-sentinela.css` | Estilos do painel |
-| `painel-sentinela.js` | Lógica do painel e conexão MQTT |
+| `sencor_agua.css` | Estilos do painel |
+| `sencor_agua.js` | Lógica do painel e conexão MQTT |
 
 ## video:
 
