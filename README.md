@@ -87,6 +87,10 @@ Se o DS18B20(sensor de temperatura) não for detectado, o ESP32 ignora a leitura
 | `painel-sentinela.css` | Estilos do painel |
 | `painel-sentinela.js` | Lógica do painel e conexão MQTT |
 
+## video:
+
+[![Assistir à demonstração](https://youtu.be/napmO3mtCPA)
+
 ## Autor
 
 Eduardo Matias Korb
