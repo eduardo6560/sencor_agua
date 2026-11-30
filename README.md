@@ -14,7 +14,7 @@ Para testar:
 3. Deixe os valores estáveis por aproximadamente 30 segundos para formar a linha de base.
 4. mude como desejar os Potenciômetro, eles se conportan dessa forma: 1_potenciometro: Turbidez, 2_potenciome: TDS, 3_potenci: PH.
 5. Quando um alerta for enviado, o painel deverá mostrar a condição detectada; o ESP32 simulado também aciona o LED, o buzzer e o OLED.
-6. 
+
    **o progeto e o painel web podem ter problemas para se comunicar, por isso, haverá um vídeo demonstrativo ao final desta seção.**
 
 O painel e o ESP32 usam a base `sentinela-hidrica/sencor_agua`. Se a simulação estiver publicando em outro tópico, o painel não receberá os dados.
