@@ -1,9 +1,6 @@
-[README.md](https://github.com/user-attachments/files/35581077/README.md)
-# Sentinela Hídrica
+progeto simulado, esse progeto é só para dá uma ideia de como seria o de verdade, ele simula o progeto fisico e o alarme que aconteceria, ele tem um link para o site onde acontetece a verificação e uma segundo para o progeto simulado no wokwi.
 
-Protótipo acadêmico simulado para acompanhar parâmetros básicos da água e sinalizar leituras acima de limites configurados ou mudanças bruscas. Os alertas indicam possíveis alterações na água; não identificam, por si só, a presença ou a origem de um poluente.
-
-Projeto da disciplina de Ciência do Ambiente, do curso de Engenharia Eletrônica.
+Projeto da disciplina de Ciência do Ambiente.
 
 ## Demonstração
 
@@ -15,10 +12,11 @@ Para testar:
 1. Abra o painel e a simulação em abas separadas.
 2. No Wokwi, inicie a simulação pelo botão **Play**.
 3. Deixe os valores estáveis por aproximadamente 30 segundos para formar a linha de base.
-4. Aumente rapidamente a turbidez ou o TDS usando os potenciômetros.
-5. Aguarde a próxima publicação MQTT, que ocorre em intervalos de aproximadamente 10 segundos. Quando um alerta for enviado, o painel deverá mostrar a condição detectada; o ESP32 simulado também aciona o LED, o buzzer e o OLED.
+4. mude como desejar os Potenciômetro, eles se conportan dessa forma: 1_potenciometro: Turbidez, 2_potenciome: TDS, 3_potenci: PH.
+5. Quando um alerta for enviado, o painel deverá mostrar a condição detectada; o ESP32 simulado também aciona o LED, o buzzer e o OLED.
+   **o progeto e o painel web podem ter problemas para se comunicar, por isso, haverá um vídeo demonstrativo ao final desta seção.**
 
-O painel e o firmware usam o tópico MQTT base `sentinela-hidrica/sencor_agua`. Se a simulação estiver publicando em outro tópico, o painel não receberá os dados.
+O painel e o ESP32 usam a base `sentinela-hidrica/sencor_agua`. Se a simulação estiver publicando em outro tópico, o painel não receberá os dados.
 
 ## Como funciona
 
@@ -40,23 +38,25 @@ Na simulação, os potenciômetros representam as entradas de turbidez, TDS e pH
 
 ### Lógica de alerta
 
-O firmware gera um alerta quando ocorre pelo menos uma destas condições:
+O ESP32 gera um alerta quando ocorre pelo menos uma destas condições:
 
-1. **Limites configurados:** turbidez acima de 100 NTU, TDS acima de 500 ppm ou pH abaixo de 6,0 ou acima de 9,0. Esses valores são referências usadas neste protótipo; não representam uma avaliação oficial da qualidade da água.
-2. **Variação brusca:** depois de formar uma linha de base com 10 leituras consideradas normais, o firmware compara novas leituras com a média e o desvio padrão dessa linha de base. Uma diferença superior a três desvios padrão é sinalizada como anomalia.
+1. **Limites configurados:** turbidez acima de 100 NTU, TDS acima de 500 ppm ou pH abaixo de 6,0 ou acima de 9,0. (valores não consultados)
+2. **Variação brusca:** depois de formar uma linha de base com 10 leituras consideradas normais, o ESP32 compara novas leituras com a média e o desvio padrão dessa linha de base. Uma diferença superior a três desvios padrão é sinalizada como anomalia.
 
-A detecção indica uma leitura fora do padrão configurado, não confirma que houve despejo irregular. A linha de base e os limites são simplificados e precisam ser avaliados antes de qualquer uso em campo.
+A base e os limites são simplificados e precisam ser avaliados antes de qualquer uso em campo.
 
 ### Comunicação e painel
 
 O dispositivo publica dados e alertas via MQTT:
+
+isso acontece nas linhas:
 
 - `sentinela-hidrica/sencor_agua/dados`
 - `sentinela-hidrica/sencor_agua/alerta`
 
 O painel exibe as leituras, gráficos recentes, o histórico de alertas e o tempo desde a última atualização. Se ficar mais de 30 segundos sem receber dados, avisa que o dispositivo pode estar offline.
 
-Se o DS18B20 não for detectado, o firmware ignora a leitura de temperatura para a detecção, exibe `--` no OLED e envia `null` no campo `temp_c`. O painel mostra `sensor off`.
+Se o DS18B20(sensor de temperatura) não for detectado, o ESP32 ignora a leitura de temperatura para a detecção, exibe `--` no OLED e envia `null` no campo `temp_c`. O painel mostra `sensor off`.
 
 ## Limitações
 
@@ -88,4 +88,4 @@ Se o DS18B20 não for detectado, o firmware ignora a leitura de temperatura para
 
 ## Autor
 
-Eduardo Matias Korb — Engenharia Eletrônica
+Eduardo Matias Korb
